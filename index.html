@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Flumb Gumbo Generator</title>
+  <style>
+    body { margin:0; background:#0e0f10; color:#eaeef2; font-family:system-ui, sans-serif; }
+    #app { display:grid; grid-template-columns: 320px 1fr; height:100vh; }
+    #ui { padding:12px; border-right:1px solid #2a2f37; overflow:auto; }
+    #ui h2 { margin:8px 0 12px; font-size:16px; }
+    .row { display:flex; align-items:center; margin:8px 0; gap:8px; }
+    .row label { flex:1; font-size:12px; }
+    .row input[type=range], .row input[type=number] { flex:1; }
+    #metrics { font-size:12px; margin-top:12px; white-space:pre-wrap; }
+    #canvas { width: 100%; height: 100%; display: block; }
+    button { width:100%; margin:8px 0; padding:8px; background:#1e90ff; color:#fff; border:none; cursor:pointer; }
+    button:disabled { opacity:0.5; cursor:not-allowed; }
+    a.small { color:#9bb6ff; text-decoration:none; font-size:11px; }
+  </style>
+  <script type="module" crossorigin src="/assets/index-DX6zFSFX.js"></script>
+</head>
+<body>
+  <div id="app">
+    <div id="ui">
+      <h2>Flumb Gumbo Generator</h2>
+      <div class="row">
+        <label>Cute Mode</label>
+        <input id="cuteMode" type="checkbox" checked/>
+      </div>
+      <div class="row">
+        <label>Noise amplitude</label>
+        <input id="noiseAmp" type="range" min="0" max="0.8" step="0.01" value="0.25"/>
+      </div>
+      <div class="row">
+        <label>Noise frequency</label>
+        <input id="noiseFreq" type="range" min="0.2" max="5" step="0.05" value="1.5"/>
+      </div>
+      <div class="row">
+        <label>CHR threshold</label>
+        <input id="chrThr" type="range" min="0.8" max="0.99" step="0.005" value="0.94"/>
+      </div>
+      <div class="row">
+        <label>Min draft angle (deg)</label>
+        <input id="draftDeg" type="range" min="0.5" max="6" step="0.1" value="2"/>
+      </div>
+      <div class="row">
+        <label>Target height (cm)</label>
+        <input id="targetCm" type="number" min="2" max="6" step="0.1" value="3.5"/>
+      </div>
+      <div class="row">
+        <label>Resolution (voxels)</label>
+        <input id="res" type="range" min="32" max="128" step="8" value="32"/>
+      </div>
+      <div class="row">
+        <label>Camera Zoom</label>
+        <input id="zoom" type="range" min="0" max="100" step="1" value="85"/>
+      </div>
+      <div class="row">
+        <label>Color</label>
+        <input id="color" type="color" value="#33CCDD"/>
+      </div>
+      <button id="regen">Generate variant</button>
+      <button id="findSimilar">Find Similar</button>
+      <button id="exportSTL" disabled>Export STL</button>
+      <div id="metrics">Metrics will appear here…</div>
+      <div id="debug-info" style="margin-top: 12px; font-size: 12px; color: #ff9900;"></div>
+      <div id="blobName" style="font-size: 12px; margin-top: 12px; white-space: pre-wrap; color: #9bb6ff;"></div>
+      <div><a class="small" href="#" id="randomize">Randomize seed balls</a></div>
+    </div>
+    <canvas id="canvas"></canvas>
+  </div>
+</body>
+</html>
